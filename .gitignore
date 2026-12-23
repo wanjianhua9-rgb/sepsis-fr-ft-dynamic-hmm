@@ -1,0 +1,19 @@
+# Raw & derived patient-level ICU data (never commit PhysioNet restricted data)
+data/
+derived/
+*.parquet
+*.feather
+*.csv.gz
+*.h5
+*.sqlite
+*.db
+
+# macOS & Python artifacts
+.DS_Store
+._*
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+*.log
