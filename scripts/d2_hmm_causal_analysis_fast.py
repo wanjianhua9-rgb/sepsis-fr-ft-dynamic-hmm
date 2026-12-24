@@ -15,8 +15,12 @@ from scipy.special import logsumexp, expit
 from scipy.optimize import minimize
 from scipy import stats
 
-OUT_DIR = "/working_dir/c_ad725eca5a26f2df/d2_results"
+from _paths import DERIVED_DIR, RESULTS_DIR
+
+OUT_DIR = str(RESULTS_DIR)          # aggregate tables + verified bundle
+IN_DIR = str(DERIVED_DIR)           # patient-level longitudinal / decoded epochs
 os.makedirs(OUT_DIR, exist_ok=True)
+os.makedirs(IN_DIR, exist_ok=True)
 
 EMISSION_COLS = ["log_lactate", "map", "log_uop", "pf_ratio", "cvp", "cum_fluid_bal_l"]
 T_MAX = 12
@@ -362,11 +366,11 @@ def crossfit_aipw_state(sub_df, treatment_col, outcome_col, is_binary=True, n_sp
 def main():
     t0 = time.time()
     print("=== Direction 2 (Vectorized): Masked Gaussian HMM & Causal Analysis ===", flush=True)
-    with open("d2_data/d2_strobe_counts.json") as f:
+    with open(os.path.join(OUT_DIR, "d2_strobe_counts.json")) as f:
         strobe = json.load(f)
 
-    m_df, m_stats, z_cols = prepare_df("d2_data/mimic_d2_longitudinal_72h.csv", ref_stats=None, rel_cum_bal=False)
-    e_df, e_stats, _ = prepare_df("d2_data/eicu_d2_longitudinal_72h.csv", ref_stats=m_stats, rel_cum_bal=True)
+    m_df, m_stats, z_cols = prepare_df(os.path.join(IN_DIR, "mimic_d2_longitudinal_72h.csv"), ref_stats=None, rel_cum_bal=False)
+    e_df, e_stats, _ = prepare_df(os.path.join(IN_DIR, "eicu_d2_longitudinal_72h.csv"), ref_stats=m_stats, rel_cum_bal=True)
 
     mX, mObs, mVal, m_ri, m_rt = build_tensor(m_df, z_cols)
     eX, eObs, eVal, e_ri, e_rt = build_tensor(e_df, z_cols)
@@ -436,8 +440,8 @@ def main():
     m_df, m_sw_pct, m_sw_med = attach(m_df, mX, mObs, mVal, m_ri, m_rt, "MIMIC-IV")
     e_df, e_sw_pct, e_sw_med = attach(e_df, eX, eObs, eVal, e_ri, e_rt, "eICU-CRD (zero-shot)")
 
-    m_df.to_csv(os.path.join(OUT_DIR, "mimic_epochs_decoded.csv"), index=False)
-    e_df.to_csv(os.path.join(OUT_DIR, "eicu_epochs_decoded.csv"), index=False)
+    m_df.to_csv(os.path.join(IN_DIR, "mimic_epochs_decoded.csv"), index=False)
+    e_df.to_csv(os.path.join(IN_DIR, "eicu_epochs_decoded.csv"), index=False)
 
     # 3. Emission profiles (Table S2)
     prof_rows = []

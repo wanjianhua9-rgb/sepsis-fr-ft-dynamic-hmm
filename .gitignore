@@ -17,3 +17,7 @@ __pycache__/
 venv/
 .env
 *.log
+
+# Local path configuration & build scratch
+config/paths.env
+build/

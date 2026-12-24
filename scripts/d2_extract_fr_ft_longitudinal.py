@@ -5,7 +5,7 @@ Extracts 12 x 6-hour epochs (0-72h) for adult pure septic shock ICU stays from:
   1. MIMIC-IV 3.1 (Primary Derivation Cohort)
   2. eICU-CRD 2.0 (Multicenter US External Validation Cohort, >=80% I/O QC hospitals)
 
-Outputs (under Direction2_FR_FT_Dynamic_HMM/data/):
+Outputs (patient-level epoch tables to $DERIVED_DIR, counts to $RESULTS_DIR):
   - mimic_d2_longitudinal_72h.csv
   - eicu_d2_longitudinal_72h.csv
   - d2_strobe_counts.json
@@ -22,11 +22,15 @@ from datetime import datetime
 import numpy as np
 import pandas as pd
 
-OUT_DIR = os.environ.get("RESULTS_DIR", "./results")
-os.makedirs(OUT_DIR, exist_ok=True)
+from _paths import DERIVED_DIR, RESULTS_DIR, MIMIC_IV_DIR, EICU_CRD_DIR
 
-MIMIC_BASE = os.path.join(os.environ.get("ICU_DATA_ROOT", "./data"), "项目20：公共数据库爬取/raw_data/mimiciv-3.1")
-EICU_BASE = os.path.join(os.environ.get("ICU_DATA_ROOT", "./data"), "EICU 2.0数据")
+OUT_DIR = str(DERIVED_DIR)          # patient-level epoch tables (gitignored)
+SUMMARY_DIR = str(RESULTS_DIR)      # aggregate STROBE counts
+os.makedirs(OUT_DIR, exist_ok=True)
+os.makedirs(SUMMARY_DIR, exist_ok=True)
+
+MIMIC_BASE = str(MIMIC_IV_DIR)
+EICU_BASE = str(EICU_CRD_DIR)
 
 N_EPOCHS = 12  # 12 x 6h = 72h
 
@@ -761,7 +765,7 @@ def main():
         "eicu_epochs": int(len(e_df)),
         "eicu_patients": int(e_df["stay_id"].nunique()),
     }
-    with open(os.path.join(OUT_DIR, "d2_strobe_counts.json"), "w") as f:
+    with open(os.path.join(SUMMARY_DIR, "d2_strobe_counts.json"), "w") as f:
         json.dump(summary, f, indent=2)
     print("\n=== ALL DONE ===", f"Total time: {time.time()-t_all:.1f}s")
     print(json.dumps(summary, indent=2))

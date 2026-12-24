@@ -2,7 +2,7 @@
 """
 Direction 2: Publication-Grade Editable Vector PDF Figure Suite for Critical Care
 (pdf.fonttype = 42, zero overall embedded figure titles per BMC guidelines).
-All numbers read directly from d2_results/d2_verified_bundle.json.
+All numbers are read directly from results/d2_verified_bundle.json.
 """
 
 import os
@@ -15,8 +15,10 @@ import matplotlib.pyplot as plt
 import matplotlib.patches as mpatches
 from matplotlib.patches import FancyBboxPatch
 
-OUT_PDF = "/working_dir/c_ad725eca5a26f2df/artifacts/file_generation/ttl=63d/output/d2_figures_pdf"
-OUT_PNG = "/working_dir/c_ad725eca5a26f2df/d2_fig_previews"
+from _paths import FIGURES_DIR, RESULTS_DIR
+
+OUT_PDF = str(FIGURES_DIR)
+OUT_PNG = str(FIGURES_DIR)
 os.makedirs(OUT_PDF, exist_ok=True)
 os.makedirs(OUT_PNG, exist_ok=True)
 
@@ -465,7 +467,7 @@ def make_figureS2_sensitivity(b):
 
 
 def main():
-    with open("d2_results/d2_verified_bundle.json") as f:
+    with open(os.path.join(str(RESULTS_DIR), "d2_verified_bundle.json")) as f:
         b = json.load(f)
     make_figure1_strobe(b)
     make_figure2_hmm_profiles(b)

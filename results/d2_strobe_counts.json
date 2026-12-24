@@ -1,0 +1,29 @@
+{
+  "mimic_strobe": {
+    "total_icu_stays": 94458,
+    "sepsis_icu_stays_all": 17152,
+    "adult_first_sepsis_stays": 12158,
+    "excl_los_lt_24h": 1777,
+    "after_los_ge_24h": 10381,
+    "excl_cardiogenic_hemorrhagic": 978,
+    "eligible_sepsis_ge24h": 9403,
+    "excl_no_vasopressor_24h": 4785,
+    "pure_septic_shock_stays": 4618
+  },
+  "eicu_strobe": {
+    "total_icu_stays": 200859,
+    "adult_first_sepsis_stays": 22032,
+    "excl_los_lt_24h": 4356,
+    "excl_cardiogenic_hemorrhagic": 323,
+    "eligible_sepsis_ge24h": 17353,
+    "excl_no_vasopressor_24h": 12173,
+    "shock_before_hosp_qc": 5180,
+    "excl_hosp_io_qc": 1741,
+    "pure_septic_shock_stays": 3439,
+    "good_hospitals": 52
+  },
+  "mimic_epochs": 49447,
+  "mimic_patients": 4618,
+  "eicu_epochs": 36283,
+  "eicu_patients": 3439
+}
