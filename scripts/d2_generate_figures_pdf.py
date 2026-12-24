@@ -188,16 +188,20 @@ ax.fill_between([-2.8, 0], -2.8, 0, color=C_Q3, alpha=0.06)
 ax.text(2.85, 2.75, "HIGHEST RISK\nLethal Lock-In Zone", ha="right", va="top", fontsize=10.5, fontweight="bold", color=C_Q2)
 ax.text(-2.65, -2.55, "OPTIMAL ZONE\nPerfused & Tolerant", ha="left", va="bottom", fontsize=10.5, fontweight="bold", color=C_Q3)
 
-offsets_b = [(0.15, -0.58), (-0.15, -0.68), (0.18, 0.36), (-0.10, 0.44)]
+label_pos_b = [
+    (-2.65, 1.55, "left"),    # Q1: upper-left quadrant
+    ( 1.95, 0.90, "right"),   # Q2: upper-right quadrant (below bubble)
+    (-1.40, -1.25, "left"),   # Q3: lower-left quadrant (above-right of bubble)
+    ( 0.72, -1.75, "left"),   # Q4: lower-right quadrant
+]
 for i in range(4):
-    sz = m_s2.loc[i, "Epoch_pct"] * 28
+    sz = m_s2.loc[i, "Epoch_pct"] * 26
     ax.scatter(cong_sc[i], perf_sc[i], s=sz, color=st_cols[i], alpha=0.88, edgecolor="#111827", lw=1.6, zorder=5)
-    dx, dy = offsets_b[i]
-    ha = "left" if dx > 0 else "right"
-    ax.annotate(st_short[i], xy=(cong_sc[i], perf_sc[i]), xytext=(cong_sc[i]+dx, perf_sc[i]+dy),
-                ha=ha, va="center", fontsize=10.6, fontweight="bold", color=st_cols[i],
-                arrowprops=dict(arrowstyle="-", color=st_cols[i], lw=1.1),
-                bbox=dict(boxstyle="round,pad=0.25", facecolor="white", edgecolor=st_cols[i], alpha=0.92, lw=1.0))
+    lx, ly, ha = label_pos_b[i]
+    ax.annotate(st_short[i], xy=(cong_sc[i], perf_sc[i]), xytext=(lx, ly),
+                ha=ha, va="center", fontsize=10.4, fontweight="bold", color=st_cols[i],
+                arrowprops=dict(arrowstyle="-|>", color=st_cols[i], lw=1.2, shrinkA=2, shrinkB=8),
+                bbox=dict(boxstyle="round,pad=0.25", facecolor="white", edgecolor=st_cols[i], alpha=0.95, lw=1.0))
 
 ax.set_xlim(-2.8, 3.0); ax.set_ylim(-2.8, 3.0)
 ax.set_xlabel("Congestion / Fluid Intolerance Score (FT− Axis →)", fontweight="bold")
@@ -240,16 +244,18 @@ for px, v in zip(x + w/2, vaso):
 
 ax.set_xticks(x); ax.set_xticklabels(["Q1\nFR+/FT+", "Q2\nFR+/FT−", "Q3\nFR−/FT+", "Q4\nFR−/FT−"], fontsize=11.8, fontweight="bold")
 ax.set_ylabel("Organ Dysfunction & Vasopressor Burden (%)", fontweight="bold")
-ax.set_ylim(0, 105)
+ax.set_ylim(0, 114)
 ax.grid(axis="y", linestyle=":", alpha=0.4)
 
 ax2 = ax.twinx()
 ax2.spines["top"].set_visible(False)
 ax2.plot(x, bnp, "-D", color=PURPLE, lw=2.4, markersize=8.5, markeredgecolor="white", markeredgewidth=1.0, label="Median NT-proBNP (×10³ pg/mL)", zorder=6)
-for xi, bv in zip(x, bnp):
-    ax2.text(xi, bv + 0.38, f"{bv:.1f}k", ha="center", va="bottom", fontsize=11.0, fontweight="bold", color=PURPLE)
+bnp_offsets = [(-0.18, 0.35), (-0.18, 0.42), (-0.18, 0.38), (-0.18, 0.35)]
+for xi, bv, (dx, dy) in zip(x, bnp, bnp_offsets):
+    ax2.text(xi + dx, bv + dy, f"{bv:.1f}k", ha="center", va="bottom", fontsize=10.8, fontweight="bold", color=PURPLE,
+             bbox=dict(boxstyle="round,pad=0.14", facecolor="white", edgecolor="none", alpha=0.88), zorder=7)
 ax2.set_ylabel("Median NT-proBNP (×10³ pg/mL)", color=PURPLE, fontweight="bold")
-ax2.set_ylim(0, 8.5)
+ax2.set_ylim(0, 8.2)
 
 h1, l1 = ax.get_legend_handles_labels()
 h2, l2 = ax2.get_legend_handles_labels()
@@ -306,9 +312,9 @@ node_info = {
     "Q4": ("Q4: FR−/FT−\nLOCK-IN: 98.0%", C_Q4, BG_AMBER),
 }
 # Shaded right half = Irreversible Congestion Trap
-ax.add_patch(FancyBboxPatch((0.12, -1.18), 1.28, 2.36, boxstyle="round,pad=0.05,rounding_size=0.12",
+ax.add_patch(FancyBboxPatch((0.06, -1.18), 1.36, 2.38, boxstyle="round,pad=0.05,rounding_size=0.12",
                             facecolor="#FEF2F2", edgecolor=C_Q2, linestyle="--", lw=1.3, alpha=0.6))
-ax.text(0.76, 1.07, "IRREVERSIBLE CONGESTION TRAP (FT−)", ha="center", va="center", fontsize=10.5, fontweight="bold", color=C_Q2)
+ax.text(0.74, 1.07, "IRREVERSIBLE CONGESTION TRAP (FT−)", ha="center", va="center", fontsize=9.8, fontweight="bold", color=C_Q2)
 
 for k, (px, py) in pos.items():
     txt, ec, fc = node_info[k]
@@ -348,12 +354,13 @@ for j, (ck, clab, col) in enumerate(cohs_p):
     for py, v in zip(pos_y, vals):
         ax.text(v + 0.5, py, f"{v:.1f}%", va="center", ha="left", fontsize=10.2, fontweight="bold", color=col)
 ax.axvline(95.0, color=C_Q2, linestyle="--", lw=1.3)
-ax.text(94.4, 3.42, "95% Lock-In\nThreshold", ha="right", va="top", fontsize=9.8, fontweight="bold", color=C_Q2)
+ax.text(94.4, 3.32, "95% Lock-In\nThreshold", ha="right", va="top", fontsize=9.6, fontweight="bold", color=C_Q2)
 ax.set_yticks(y); ax.set_yticklabels(st_disp, fontsize=11.5, fontweight="bold")
 ax.set_xlim(75, 105.5)
 ax.set_xlabel("6-Hour State Self-Persistence Probability (%)", fontweight="bold")
 ax.set_title("D. Three-Continent 6-Hour State Lock-In Replication", loc="left", pad=12)
-ax.legend(loc="lower left", frameon=True, facecolor="white", edgecolor="#CBD5E1", fontsize=10.5)
+ax.set_ylim(-0.55, 4.25)
+ax.legend(loc="upper center", ncol=3, frameon=True, facecolor="white", edgecolor="#CBD5E1", fontsize=9.8, columnspacing=0.9, handlelength=1.4)
 ax.grid(axis="x", linestyle=":", alpha=0.4)
 
 fig.subplots_adjust(top=0.89)
@@ -393,9 +400,10 @@ for yi, (lbl, e, lo, hi, ptxt, col, mk, is_p) in zip(y_a, rows_a):
 ax.set_yticks(y_a); ax.set_yticklabels([r[0] for r in rows_a], fontsize=11.2)
 ax.set_xlim(-10.2, 17.5)
 ax.set_xlabel("28-Day Mortality RD (pp): Liberal (>500 mL/6 h) − Restrictive (≤500 mL/6 h)", fontweight="bold")
-ax.text(-5.2, 11.75, "← Favors Liberal", ha="center", va="bottom", fontsize=11.5, fontweight="bold", color=C_Q3)
-ax.text(3.6, 11.75, "Favors Restrictive →", ha="center", va="bottom", fontsize=11.5, fontweight="bold", color=C_Q2)
-ax.set_title("A. Primary State-Stratified Fluid Effects (>500 mL/6 h)\n(Consistent Directional Inversion: Q2 vs. Q4, I² = 0%)", loc="left", pad=16)
+ax.set_ylim(-0.6, 12.35)
+ax.text(-5.2, 11.68, "← Favors Liberal", ha="center", va="bottom", fontsize=11.2, fontweight="bold", color=C_Q3)
+ax.text(3.8, 11.68, "Favors Restrictive →", ha="center", va="bottom", fontsize=11.2, fontweight="bold", color=C_Q2)
+ax.set_title("A. Primary State-Stratified Fluid Effects (>500 mL/6 h)\n(Consistent Directional Inversion: Q2 vs. Q4, I² = 0%)", loc="left", pad=14)
 ax.grid(axis="x", linestyle=":", alpha=0.35)
 
 # Panel B (Top Right): Sharpest Clinically Significant Contrast (>250 mL/6 h Cutoff)
@@ -500,8 +508,12 @@ for yi, (_, r) in zip(y_ak, aki_df.iterrows()):
     ax.errorbar(e, yi, xerr=[[e-lo], [hi-e]], fmt="D" if pv < 0.05 else "o", color=col, ecolor=col,
                 markersize=9.5 if pv < 0.05 else 8.0, elinewidth=2.3 if pv < 0.05 else 1.8, capsize=4.5, markeredgecolor="#111827")
     pt = "P<0.0001*" if pv < 0.0001 else f"P={pv:.3f}"
-    ax.text(hi + 0.45, yi, f"{e:+.2f} pp\n({pt})", va="center", ha="left", fontsize=10.6,
-            fontweight="bold" if pv < 0.05 else "normal", color=col)
+    if pv < 0.05:
+        ax.text(e, yi + 0.20, f"{e:+.2f} pp ({pt})", va="bottom", ha="center", fontsize=10.8,
+                fontweight="bold", color=col,
+                bbox=dict(boxstyle="round,pad=0.18", facecolor="white", edgecolor=col, alpha=0.92, lw=0.8))
+    else:
+        ax.text(hi + 0.45, yi, f"{e:+.2f} pp\n({pt})", va="center", ha="left", fontsize=10.6, color=col)
 ax.set_yticks(y_ak); ax.set_yticklabels(["Q1: FR+/FT+", "Q2: FR+/FT−", "Q3: FR−/FT+", "Q4: FR−/FT−"], fontsize=11.5, fontweight="bold")
 ax.set_xlim(-14.5, 9.2)
 ax.set_xlabel("7-Day AKI Progression RD (pp): Liberal − Restrictive", fontweight="bold")
@@ -548,11 +560,11 @@ tm = np.array(B["T_mimic_all"]).flatten() * 100.0
 te = np.array(B["T_eicu_all"]).flatten() * 100.0
 ax.plot([0, 100], [0, 100], "--", color="#94A3B8", lw=1.4)
 ax.scatter(tm, te, s=82, color=NAVY, edgecolor="white", lw=1.0, zorder=5)
-ax.annotate("Q2 Lock-In\n(98.4% vs 96.1%)", xy=(98.4, 96.1), xytext=(58, 80),
+ax.annotate("Q2 Lock-In\n(98.4% vs 96.1%)", xy=(98.4, 96.1), xytext=(44, 66),
             fontsize=10.5, fontweight="bold", color=C_Q2,
             arrowprops=dict(arrowstyle="-|>", color=C_Q2, lw=1.3),
             bbox=dict(boxstyle="round,pad=0.25", facecolor=BG_RED, edgecolor=C_Q2))
-ax.text(8, 88, "Pearson r = 1.000\nP = 1.6 × 10⁻²³\n(16 state pairs)", fontsize=11.5, fontweight="bold", color=NAVY,
+ax.text(6, 86, "Pearson r = 1.000\nP = 1.6 × $10^{-23}$\n(16 state pairs)", fontsize=11.5, fontweight="bold", color=NAVY,
         bbox=dict(boxstyle="round,pad=0.35", facecolor=BG_BLUE, edgecolor=NAVY, lw=1.2))
 ax.set_xlim(-3, 104); ax.set_ylim(-3, 104)
 ax.set_xlabel("MIMIC-IV 6-h Transition Probability (%)", fontweight="bold")
