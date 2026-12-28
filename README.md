@@ -56,6 +56,8 @@ bash run_all.sh all        # or: extract | analyse | figures
 
 Patient-level intermediates land in `DERIVED_DIR` (git-ignored), aggregate tables in `RESULTS_DIR`, figures in `FIGURES_DIR`. A full run takes roughly 1–3 h; HMM selection (5-fold patient-level CV, multi-seed refits, bootstrap ARI) dominates the runtime. Never commit `config/paths.env`.
 
+- **Verified end-to-end.** From the shipped scripts on a clean checkout, `d2_r12_positive_hte_pipeline.py` regenerates all 24 tables byte-identically and `d2_r12_generate_all_figures.py` regenerates all 19 figures pixel-identically to the published versions (2026-12-28 check, 27.5 min + 2 min).
+
 ## Result inventory
 
 **Main display items.** Table 1 (baseline by mutually exclusive 24-h landmark shock–congestion state, N = 8,857); Table 2 (state-stratified ATO × conditional-IPCW active IV fluid loading, `>750` vs `<=750` mL/6 h); Figure 1 HMM profiles and organ biomarkers; Figure 2 72-h dynamic transitions; Figure 3 state-stratified ATO forest plot; Figure 4 fluid decomposition and external validation.

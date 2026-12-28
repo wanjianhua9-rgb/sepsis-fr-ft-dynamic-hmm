@@ -23,7 +23,7 @@ from matplotlib.patches import FancyBboxPatch, FancyArrowPatch, Circle, PathPatc
 from matplotlib.path import Path
 from matplotlib.lines import Line2D
 
-from _paths import RESULTS_DIR, FIGURES_DIR
+from _paths import RESULTS_DIR, FIGURES_DIR, DERIVED_DIR
 
 RDIR = str(RESULTS_DIR)
 PNG_DIR = str(FIGURES_DIR)
@@ -150,8 +150,12 @@ pi_p    = np.array(OB["hmm_k4_pi"], dtype=float)
 A_p     = np.array(OB["hmm_k4_A"], dtype=float)
 
 
-def decode_cohort_states(csv_rel):
-    df = pd.read_csv(os.path.join(D2, csv_rel), low_memory=False).sort_values(["stay_id", "epoch"]).reset_index(drop=True)
+def decode_cohort_states(csv_name):
+    """Read a patient-level 6-h epoch table from DERIVED_DIR (never shipped with the repo)."""
+    path = DERIVED_DIR / os.path.basename(str(csv_name))
+    if not path.exists():
+        raise FileNotFoundError(f"missing patient-level epoch table: {path}")
+    df = pd.read_csv(path, low_memory=False).sort_values(["stay_id", "epoch"]).reset_index(drop=True)
     df["log_lactate"] = np.log1p(np.clip(df["lactate"].astype(float), 0, None))
     df["log_uop"] = np.log1p(np.clip(df["uop_ml_kg_h"].astype(float), 0, None))
     df["log_nee"] = np.log1p(np.clip(df["vaso_dose_6h"].fillna(0.0).astype(float) * 10.0, 0, None))

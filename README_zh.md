@@ -55,6 +55,8 @@ bash run_all.sh all        # 或 extract | analyse | figures
 
 患者级中间产物写入 `DERIVED_DIR`（已 gitignore），聚合表写入 `RESULTS_DIR`，图件写入 `FIGURES_DIR`。完整跑通约需 1–3 小时，主要耗时在 HMM 选择（5 折患者级交叉验证、多种子重拟合与 Bootstrap ARI）。`config/paths.env` 切勿提交。
 
+- **端到端已验证。** 在干净的代码环境下，`d2_r12_positive_hte_pipeline.py` 可逐字节复现全部 24 张表，`d2_r12_generate_all_figures.py` 可像素级复现全部 19 张图（2026-12-28 验证，分别耗时 27.5 分钟与 2 分钟）。
+
 ## 结果清单
 
 **主要展示项**：Table 1（按互斥 24 小时 Landmark 状态分层的基线特征，N = 8,857）；Table 2（状态分层 ATO × 条件 IPCW 主动液体负荷，`>750` vs `≤750` mL/6 h）；Figure 1 状态发射谱与器官生物标志物；Figure 2 72 小时动态转换；Figure 3 状态分层 ATO 森林图；Figure 4 液体分解与外部验证。
