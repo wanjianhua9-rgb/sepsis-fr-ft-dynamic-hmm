@@ -33,7 +33,7 @@ Patient-level epoch tables, decoded posterior files and STROBE extracts are **de
 
 - `scripts/_paths.py`: single source of truth for every input/output path (environment variables, no hard-coded locations).
 - `scripts/d2_r1_extract_mimic_eicu.py` & `scripts/d2_r2_extract_sicdb.py`: raw database extraction & STROBE harmonization into 6-hour longitudinal epochs.
-- `scripts/d2_hmm_causal_analysis_fast.py`: stage-A single-landmark state-stratified AIPW analysis (legacy; still produces the archival Tables S2/S4/S5/S6 variants).
+- `scripts/d2_hmm_causal_analysis_fast.py`: stage-A single-landmark state-stratified AIPW analysis (legacy; produces the archival Tables S2/S4/S5/S6 variants in ~40 s, and must run *before* r12 because both write Table 1 / Table S3 — r12 supersedes them).
 - `scripts/d2_r12_positive_hte_pipeline.py`: pure instantaneous 6-channel HMM (`K=2..6`, 5-fold patient-CV, 16-seed & 30-bootstrap ARI, 7 ablations, de novo & out-of-sample calibration) + strict post-window Seq-TTE (`ATO × Conditional IPCW`, unified BH-FDR, MIMIC-IV 31-covariate isovolemic substitution).
 - `scripts/d2_r12_generate_all_figures.py`: generates all 19 publication figures (`Graphical_Abstract_Illustrated` + `Figures 1–4` + `Figures S1–S14`) in 300 DPI PNG and vector PDF.
 - `run_all.sh`: `extract` -> `analyse` -> `figures`, in that order.

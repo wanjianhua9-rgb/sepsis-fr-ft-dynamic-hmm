@@ -31,6 +31,8 @@ fi
 if [ "$STAGE" = "analyse" ] || [ "$STAGE" = "all" ]; then
   echo "[2/3] Fitting missing-aware Gaussian HMMs (K=2-6), fixing K=4, and running the"
   echo "      28-covariate sequential target trial emulation (ATO x conditional IPCW) ..."
+  # Stage A must run first: it writes the archival Tables S2/S4/S5/S6, and its
+  # interim Table1/TableS3 are then overwritten by the definitive r12 run below.
   "$PY" scripts/d2_hmm_causal_analysis_fast.py
   "$PY" scripts/d2_r12_positive_hte_pipeline.py
 fi

@@ -32,7 +32,7 @@
 
 - `scripts/_paths.py`：所有输入/输出路径的唯一入口（全部走环境变量，无任何硬编码本机路径）。
 - `scripts/d2_r1_extract_mimic_eicu.py`、`scripts/d2_r2_extract_sicdb.py`：从原始数据库抽取并做 STROBE 协调，生成 6 小时纵向时段表。
-- `scripts/d2_hmm_causal_analysis_fast.py`：A 阶段单 Landmark 状态分层 AIPW 分析（历史脚本；仍可产出存档版 Table S2/S4/S5/S6）。
+- `scripts/d2_hmm_causal_analysis_fast.py`：A 阶段单 Landmark 状态分层 AIPW 分析（历史脚本；约 40 秒产出存档版 Table S2/S4/S5/S6，须在 r12 之前运行——两者都会写 Table 1 与 Table S3，以 r12 结果为准）。
 - `scripts/d2_r12_positive_hte_pipeline.py`：B 阶段主分析——纯瞬时 6 通道 HMM（K=2–6、5 折患者级交叉验证、16 种子与 30 次 Bootstrap ARI、7 项消融、从头拟合与样本外校准）+ 严格窗口后序贯目标试验（ATO × 条件 IPCW，统一 BH-FDR，MIMIC-IV 31 协变量等容量替换分解）。
 - `scripts/d2_r12_generate_all_figures.py`：一键生成全部 19 张发表图（图形摘要 + 主图 1–4 + 附图 S1–S14），300 DPI PNG 与矢量 PDF。
 - `run_all.sh`：按 `extract → analyse → figures` 顺序执行。
