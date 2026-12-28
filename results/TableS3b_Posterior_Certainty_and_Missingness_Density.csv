@@ -1,0 +1,13 @@
+Cohort,Channel_Density,N_Epochs,Epoch_Share_pct,MaxPost_Median,MaxPost_IQR_Lo,MaxPost_IQR_Hi,Pct_MaxPost_ge80,NormEntropy_Median
+MIMIC-IV,All_Epochs,49447,100.0,0.982,0.863,0.998,81.0,0.069
+MIMIC-IV,Dense_ge5of6_Channels,17804,36.0,0.976,0.839,0.998,78.5,0.086
+MIMIC-IV,Moderate_4of6_Channels,11906,24.1,0.972,0.834,0.997,78.6,0.1
+MIMIC-IV,Sparse_le3of6_Channels,19737,39.9,0.99,0.903,0.999,84.7,0.043
+eICU-CRD,All_Epochs,36283,100.0,0.981,0.859,0.998,80.2,0.074
+eICU-CRD,Dense_ge5of6_Channels,7473,20.6,0.967,0.808,0.997,75.7,0.111
+eICU-CRD,Moderate_4of6_Channels,12685,35.0,0.973,0.831,0.997,77.7,0.097
+eICU-CRD,Sparse_le3of6_Channels,16125,44.4,0.988,0.9,0.998,84.4,0.051
+SICdb,All_Epochs,8717,100.0,0.989,0.879,0.999,82.6,0.045
+SICdb,Dense_ge5of6_Channels,6540,75.0,0.986,0.866,0.999,81.5,0.055
+SICdb,Moderate_4of6_Channels,1877,21.5,0.996,0.911,0.999,85.1,0.02
+SICdb,Sparse_le3of6_Channels,300,3.4,0.993,0.963,0.999,91.3,0.033

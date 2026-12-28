@@ -1,0 +1,5 @@
+PreTreatment_State,N_Epochs,Share_Bolus_in_gt750_pct,Share_CrystInf_in_gt750_pct,Share_MedCarrier_in_gt750_pct,Share_Blood_in_gt750_pct,Joint_Bolus_per250mL_pp,Joint_Bolus_CI,Joint_Bolus_P,Joint_CrystInf_per250mL_pp,Joint_CrystInf_CI,Joint_CrystInf_P,Joint_MedCarrier_per250mL_pp,Joint_MedCarrier_CI,Joint_MedCarrier_P,Isovolemic_CarrierForResus_per250mL_pp,Isovolemic_CI_Lo,Isovolemic_CI_Hi,Isovolemic_P,Isovolemic_FDR_q
+PC1,8991,25.9,39.1,30.5,4.5,0.06,-0.43 to +0.54,0.8226,0.09,-0.67 to +0.85,0.8127,3.46,+1.50 to +5.42,0.0005,3.39,1.29,5.48,0.0015,0.003
+PC2,9400,18.4,41.0,33.9,6.7,-0.39,-0.98 to +0.20,0.1944,-0.6,-1.33 to +0.13,0.1056,2.37,+1.03 to +3.71,0.0005,2.84,1.31,4.37,0.0003,0.0012
+PC3,14417,29.6,43.2,22.7,4.4,0.73,+0.18 to +1.28,0.0095,-0.83,-1.54 to -0.11,0.023,1.59,-0.38 to +3.56,0.1128,1.58,-0.48,3.64,0.1319,0.1759
+PC4,11668,26.3,43.8,26.6,3.3,0.56,-0.02 to +1.13,0.0567,-0.86,-1.67 to -0.04,0.0396,1.05,-1.01 to +3.11,0.3171,1.14,-1.02,3.29,0.3015,0.3015

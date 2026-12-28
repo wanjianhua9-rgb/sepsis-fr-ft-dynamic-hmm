@@ -1,41 +1,41 @@
 cff-version: 1.2.0
 message: "If you use this code, please cite the article and this repository."
-title: "Dynamic Four-Quadrant Fluid Responsiveness–Tolerance State Transitions and State-Stratified Fluid Effects in Septic Shock: A Three-Database Cross-Continental Hidden Markov and Causal Inference Study"
-abstract: "Analysis code (72-hour epoch extraction, missing-aware Gaussian HMM, state-stratified cross-fitted AIPW, transition and sensitivity analyses) and aggregate results for a three-database study of fluid responsiveness and fluid tolerance phenotypes in septic shock."
+title: "Dynamic EHR-Derived Perfusion–Fluid Accumulation States and State-Stratified Intravenous Fluid Associations in Septic Shock: A Three-Database, Two-Continent Hidden Markov and Sequential Target Trial Study"
+abstract: "Reproducible longitudinal extraction (MIMIC-IV v3.1, eICU-CRD v2.0, SICdb v1.0.8 full 6-channel cohort), converged missing-aware forward-filtered Gaussian HMM, and 28-covariate sequential target trial emulation (ATO x covariate-conditional IPCW x IPMW) with clean IV fluid-creep decomposition."
 type: software
-version: 1.0.0
-date-released: "2026-12-24"
+version: 2.0.0
+date-released: "2026-12-26"
 license: MIT
 repository-code: "https://github.com/wanjianhua9-rgb/sepsis-fr-ft-dynamic-hmm"
 keywords:
   - septic shock
-  - fluid responsiveness
-  - fluid tolerance
+  - fluid accumulation
+  - fluid creep
   - hidden Markov model
-  - causal inference
-  - AIPW
-  - dynamic phenotyping
+  - sequential target trial emulation
+  - overlap weighting
+  - inverse probability of censoring weighting
   - MIMIC-IV
   - eICU-CRD
   - SICdb
 authors:
   - family-names: "Chen"
     given-names: "Yiji"
-    affiliation: "Department of Gastroenterology, The First Affiliated Hospital of Nanchang University"
+    affiliation: "Department of Gastroenterology, The First Affiliated Hospital, Jiangxi Medical College, Nanchang University"
   - family-names: "Xie"
     given-names: "Yingqing"
-    affiliation: "Department of Gastroenterology, The First Affiliated Hospital of Nanchang University"
+    affiliation: "Department of Gastroenterology, The First Affiliated Hospital, Jiangxi Medical College, Nanchang University"
   - family-names: "Jin"
     given-names: "Jiabao"
-    affiliation: "Department of Gastroenterology, The First Affiliated Hospital of Nanchang University"
+    affiliation: "Department of Gastroenterology, The First Affiliated Hospital, Jiangxi Medical College, Nanchang University"
   - family-names: "Xiong"
     given-names: "Shixuan"
-    affiliation: "Department of Gastroenterology, The First Affiliated Hospital of Nanchang University"
+    affiliation: "Department of Gastroenterology, The First Affiliated Hospital, Jiangxi Medical College, Nanchang University"
   - family-names: "Xia"
     given-names: "Liang"
-    affiliation: "Department of Gastroenterology, The First Affiliated Hospital of Nanchang University"
+    affiliation: "Department of Gastroenterology, The First Affiliated Hospital, Jiangxi Medical College, Nanchang University"
   - family-names: "Wan"
     given-names: "Jianhua"
-    affiliation: "Department of Gastroenterology, The First Affiliated Hospital of Nanchang University"
+    affiliation: "Department of Gastroenterology, The First Affiliated Hospital, Jiangxi Medical College, Nanchang University"
     email: "ndyfy07545@ncu.edu.cn"
     corresponding: true

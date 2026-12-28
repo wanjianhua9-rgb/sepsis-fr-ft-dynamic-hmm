@@ -1,0 +1,5 @@
+Specification,N_Vars,ARI_vs_Primary,Crossing_Rate_pct,PC1_Occ_pct,PC2_Occ_pct,PC3_Occ_pct,PC4_Occ_pct,PC1_Persist_pct,PC2_Persist_pct,PC3_Persist_pct,PC4_Persist_pct,PC1_Mort28d_pct,PC2_Mort28d_pct,PC3_Mort28d_pct,PC4_Mort28d_pct
+Primary_6Var_WithCumBal,6,0.375,65.1,30.6,14.1,34.6,20.7,84.8,93.2,88.9,93.9,33.0,61.3,26.5,20.5
+NoCumBal_5Var,5,0.231,74.2,36.2,24.2,23.9,15.7,81.8,89.0,79.5,84.7,30.1,55.8,20.4,18.4
+Interval6hBal_6Var,6,0.227,88.3,22.4,11.4,28.1,38.1,87.6,36.7,86.9,81.3,55.5,31.0,17.2,29.8
+WeightNormCumBal_6Var,6,0.358,64.4,29.8,13.1,33.7,23.4,83.5,93.2,89.0,94.7,34.9,62.5,24.7,22.3

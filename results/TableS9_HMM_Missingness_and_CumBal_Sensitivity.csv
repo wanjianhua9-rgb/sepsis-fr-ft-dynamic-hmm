@@ -1,0 +1,8 @@
+Specification,N_Vars,ARI_vs_Primary,PC2_Persist_pct,PC3_Persist_pct,PC4_Persist_pct,PC1_PtMortHosp_pct,PC2_PtMortHosp_pct,PC3_PtMortHosp_pct,PC4_PtMortHosp_pct
+Primary_Instantaneous_6Var,6,1.0,88.4,92.5,73.5,34.0,59.8,12.6,19.4
+NoCVP_5Var,5,0.963,88.3,92.6,73.5,34.0,59.7,12.7,19.6
+NoPF_5Var,5,0.947,88.7,92.6,73.6,34.4,59.5,12.5,19.6
+NoNEE_5Var,5,0.22,89.0,81.2,83.3,26.1,58.2,22.0,12.9
+CoreComplete_3Var,3,0.826,88.2,92.8,72.9,34.1,55.7,12.5,20.6
+Full7Var_WithCumBal,7,0.442,91.8,94.2,77.2,30.4,66.7,13.9,26.1
+LegacyCumBal_6Var,6,0.102,94.2,87.7,93.8,31.5,67.9,17.6,23.9
